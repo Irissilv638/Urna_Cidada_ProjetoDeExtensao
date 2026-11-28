@@ -29,8 +29,35 @@ mvn compile exec:java          # cadastra os 16 candidatos no Firestore (uma vez
 
 No Windows (PowerShell): `$env:URNA_MODO="local"; mvn javafx:run`.
 
-Configuração do Firebase (chave da conta de serviço, regras, coleções): **[`docs/CONFIGURAR_FIREBASE.md`](docs/CONFIGURAR_FIREBASE.md)**.
-Guia da interface JavaFX: [`docs/GUIA_DA_INTERFACE.md`](docs/GUIA_DA_INTERFACE.md).
+> Quer só testar a interface? Use o modo local: ele não precisa de internet nem de chave do Firebase.
+
+---
+
+## 🔥 Configurando o Firebase
+
+O projeto usa o **Firebase Admin SDK**, que entra no Firestore com uma **chave de conta de serviço**. Ela é um segredo: fica só na sua máquina e **nunca** vai para o GitHub (a pasta `config/` já está no `.gitignore`).
+
+1. No [Console do Firebase](https://console.firebase.google.com), abra o projeto **urna-eletronica-2026** e crie o banco **Cloud Firestore** (se ainda não existir).
+2. Vá em **Configurações do projeto → Contas de serviço → Gerar nova chave privada** e baixe o arquivo `.json`.
+3. Crie a pasta `config/` ao lado do `pom.xml` e salve a chave como `config/serviceAccountKey.json`.
+   O nome original baixado (`...firebase-adminsdk...json`) também funciona se tiver `serviceAccountKey` no nome.
+4. Publique as regras de `firebase/firestore.rules` (elas bloqueiam todo acesso vindo de apps e navegadores; a urna acessa o banco pelo Admin SDK, que não passa por essas regras).
+5. Rode `mvn compile exec:java` **uma vez** para cadastrar os 16 candidatos.
+6. Abra a urna com `mvn javafx:run`.
+
+**Onde o programa procura a chave** (nesta ordem):
+
+1. propriedade Java `-Durna.firebase.chave=caminho/da/chave.json`
+2. variável de ambiente `URNA_FIREBASE_CHAVE` ou `GOOGLE_APPLICATION_CREDENTIALS`
+3. `config/serviceAccountKey.json`
+4. qualquer arquivo `config/*serviceAccountKey*.json`
+
+**Coleções do Firestore**
+
+| Coleção | Documento | Campos |
+|---------|-----------|--------|
+| `candidatos` | ID = número do candidato | `nome`, `numero`, `partido`, `cargo` |
+| `votos` | ID automático, um por cargo votado | `cargo`, `numero`, `tipo` (`VALIDO`, `BRANCO` ou `NULO`), `dataHora` |
 
 ---
 
@@ -41,20 +68,19 @@ Projeto **Maven (Java 17 + JavaFX 17 + Firebase Admin SDK)**, organizado em cama
 ```text
 urna_projeto_extensao/
 ├── pom.xml                               # Dependências (JavaFX, Firebase) e Java 17
-├── src/main/java/br/com/
-│   ├── urnacidada/
-│   │   ├── model/                        # Candidato, Cargo, Voto (Tailane)
-│   │   ├── controller/                   # UrnaController: lógica da votação (Renan)
-│   │   ├── service/                      # FirebaseService e CadastrarCandidatos (Íris & Renato)
-│   │   └── view/                         # Interface JavaFX (Íris, Renato & Matheus)
-│   │       ├── app/                      # Launcher (execute esta) e UrnaCidadaApp
-│   │       ├── integracao/               # Liga a tela ao Firebase (ServicosFirebase) ou ao modo local
-│   │       ├── apresentacao/ · telas/    # Componentes e controladores das telas
-│   └── unijorge/main/                    # Protótipo inicial em Swing (Erickson)
+├── src/main/java/br/com/urnacidada/
+│   ├── model/                            # Candidato, Cargo, Voto (Tailane)
+│   ├── controller/                       # UrnaController: lógica da votação (Renan)
+│   ├── service/                          # FirebaseService e CadastrarCandidatos (Íris & Renato)
+│   └── view/                             # Interface JavaFX (Íris, Renato & Matheus)
+│       ├── app/                          # Launcher (execute esta) e UrnaCidadaApp
+│       ├── integracao/                   # Liga a tela ao Firebase (ServicosFirebase) ou ao modo local
+│       ├── apresentacao/                 # Mensagens, painel, navegação entre telas e escala responsiva
+│       └── telas/                        # Controladores de cada tela
 ├── src/main/resources/br/com/urnacidada/view/recursos/   # FXML, CSS e fotos dos candidatos
 ├── firebase/                             # Regras do Firestore (firestore.rules)
 ├── config/                               # Chave da conta de serviço (NÃO vai para o Git)
-├── docs/                                 # Guias e CSV dos candidatos
+├── docs/                                 # CSV com os candidatos fictícios
 ├── firebase.json · .firebaserc           # Projeto Firebase (urna-eletronica-2026)
 └── .gitignore
 ```
