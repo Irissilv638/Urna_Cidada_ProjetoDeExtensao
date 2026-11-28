@@ -69,10 +69,10 @@ Projeto **Maven (Java 17 + JavaFX 17 + Firebase Admin SDK)**, organizado em cama
 urna_projeto_extensao/
 ├── pom.xml                               # Dependências (JavaFX, Firebase) e Java 17
 ├── src/main/java/br/com/urnacidada/
-│   ├── model/                            # Candidato, Cargo, Voto (Tailane)
-│   ├── controller/                       # UrnaController: lógica da votação (Renan)
-│   ├── service/                          # FirebaseService e CadastrarCandidatos (Íris & Renato)
-│   └── view/                             # Interface JavaFX (Íris, Renato & Matheus)
+│   ├── model/                            # Candidato, Cargo, Voto 
+│   ├── controller/                       # UrnaController: lógica da votação 
+│   ├── service/                          # FirebaseService e CadastrarCandidatos 
+│   └── view/                             # Interface JavaFX 
 │       ├── app/                          # Launcher (execute esta) e UrnaCidadaApp
 │       ├── integracao/                   # Liga a tela ao Firebase (ServicosFirebase) ou ao modo local
 │       ├── apresentacao/                 # Mensagens, painel, navegação entre telas e escala responsiva
