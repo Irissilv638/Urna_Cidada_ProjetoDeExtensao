@@ -92,7 +92,7 @@ public class FirebaseService {
         throw new FirebaseServiceException(
             "Chave do Firebase não encontrada. Salve o arquivo da conta de serviço como "
             + Paths.get(CHAVE_PADRAO).toAbsolutePath()
-            + " (veja docs/CONFIGURAR_FIREBASE.md).", null);
+            + " (veja a seção \"Configurando o Firebase\" do README.md).", null);
     }
 
     // CONSULTA DE CANDIDATOS
