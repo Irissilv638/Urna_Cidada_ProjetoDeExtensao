@@ -48,8 +48,8 @@ public class UrnaCidadaApp extends Application {
      *
      * <p>Padrão: <b>Firebase</b> (Cloud Firestore). Para treinar sem internet/sem chave, abra o
      * programa com {@code -Durna.modo=local} (ou a variável de ambiente {@code URNA_MODO=local}):
-     * usa os 16 candidatos fixos e guarda os votos só em memória. Configuração do Firebase em
-     * {@code docs/CONFIGURAR_FIREBASE.md}.</p>
+     * usa os 16 candidatos fixos e guarda os votos só em memória. Configuração do Firebase na
+     * seção "Configurando o Firebase" do {@code README.md}.</p>
      */
     private ServicosDaUrna criarServicos() {
         String modo = System.getProperty("urna.modo", System.getenv("URNA_MODO"));
