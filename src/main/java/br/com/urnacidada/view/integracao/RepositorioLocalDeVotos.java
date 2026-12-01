@@ -8,7 +8,7 @@ import java.util.List;
 
 /**
  * Guarda os votos apenas em memória (some ao fechar o programa) e os mostra no console.
- * Usado quando o banco de dados ainda não está ligado.
+ * Usado no modo local ({@code URNA_MODO=local}), sem Firebase.
  */
 public class RepositorioLocalDeVotos implements RepositorioDeVotos {
 
