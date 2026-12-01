@@ -7,8 +7,8 @@ import java.util.List;
 /**
  * Onde os votos são gravados ao final da votação.
  *
- * <p>Para ligar o Firebase, implemente esta interface (veja
- * {@code docs/MODELO_INTEGRACAO_FIREBASE.txt}) e a informe em {@link ServicosDaUrna}.</p>
+ * <p>No Firebase, quem implementa esta interface é a {@link ServicosFirebase}; no modo local,
+ * a {@link RepositorioLocalDeVotos}.</p>
  *
  * <p>O método é chamado em uma <b>thread de fundo</b> (nunca na thread do JavaFX). Se lançar
  * exceção, a tela mostra "Não foi possível gravar os votos." com a opção de tentar novamente.</p>
